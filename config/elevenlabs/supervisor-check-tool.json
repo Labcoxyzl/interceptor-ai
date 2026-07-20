@@ -1,0 +1,41 @@
+{
+  "type": "webhook",
+  "name": "supervisor_check",
+  "description": "Read Interceptor's cached live supervisor state for the current call. Use only when Jane is uncertain or the caller introduces sensitive, suspicious, or high-risk material. This tool does not perform new reasoning; it returns the latest already-computed instruction.",
+  "response_timeout_secs": 5,
+  "disable_interruptions": false,
+  "pre_tool_speech": "off",
+  "execution_mode": "immediate",
+  "tool_error_handling_mode": "hide",
+  "api_schema": {
+    "url": "__INTERCEPTOR_SUPERVISOR_TOOL_URL__",
+    "method": "POST",
+    "content_type": "application/json",
+    "request_headers": {
+      "x-interceptor-webhook-secret": "__INTERCEPTOR_SUPERVISOR_TOOL_SECRET__"
+    },
+    "request_body_schema": {
+      "type": "object",
+      "description": "Identifiers and brief context for reading cached live supervisor state.",
+      "required": ["conversationId"],
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "dynamic_variable": "system__conversation_id"
+        },
+        "callSid": {
+          "type": "string",
+          "dynamic_variable": "system__call_sid"
+        },
+        "callerNumber": {
+          "type": "string",
+          "dynamic_variable": "system__caller_id"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Short reason Jane is asking for cached live supervisor guidance."
+        }
+      }
+    }
+  }
+}

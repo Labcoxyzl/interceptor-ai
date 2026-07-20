@@ -1,0 +1,15 @@
+.env*
+!.env.example
+.next/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.data/
+.worktrees/
+.claude/
+.codex/
+.mcp.json
+logs/
+reference-screenshot.jpg
+twilio-*.png

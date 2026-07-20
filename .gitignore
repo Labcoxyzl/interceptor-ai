@@ -1,0 +1,37 @@
+# Dependencies and build outputs
+node_modules/
+.next/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local environment and platform state
+.env*
+!.env.example
+.vercel/
+.data/
+.claude/
+.codex/
+.mcp.json
+
+# Logs, process state, and local browser tooling
+logs/
+*.log
+*.pid
+.playwright-mcp/
+
+# Local provider/reference captures (may contain account or customer data)
+twilio-*.png
+reference-screenshot.*
+*.local.png
+
+# Local provider evaluation helpers; they use authenticated sessions and may log transcripts
+scripts/cdp-elevenlabs-eval.mjs
+scripts/e2e-elevenlabs-chat-agent.mjs
+
+# Local-only workspaces and research material
+.worktrees/
+docs/
+ref/

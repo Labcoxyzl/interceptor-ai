@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.env
+.env.*
+logs
+*.log
+*.png
+*.jpg
+.worktrees
+tests
+docs
+ref
+playwright-report
+test-results
+coverage

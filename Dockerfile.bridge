@@ -1,0 +1,14 @@
+# Always-on Twilio media -> ElevenLabs Scribe -> live-ingest bridge.
+# This runs the long-lived WebSocket server that Vercel cannot host, so the
+# /monitor page updates live during a call without a local terminal.
+FROM node:24-slim
+
+WORKDIR /app
+
+# The worker only depends on `ws` (everything else is Node builtins + global fetch).
+RUN npm init -y >/dev/null 2>&1 && npm install --omit=dev ws@^8.21.0
+
+COPY scripts/twilio-live-media-supervisor.mjs ./scripts/twilio-live-media-supervisor.mjs
+
+# Railway injects PORT; the worker falls back to it for the media-stream server.
+CMD ["node", "scripts/twilio-live-media-supervisor.mjs", "--watch"]
