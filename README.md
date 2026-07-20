@@ -4,7 +4,7 @@ Interceptor is an experimental trust layer for phone calls to people who may be 
 
 The repository includes a credential-free simulator as well as provider integrations for a live Twilio and ElevenLabs proof of concept.
 
-![Interceptor simulator showing a screened call and caregiver dashboard](./interceptor-demo-ready.png)
+[Watch the Interceptor.ai demo on YouTube](https://youtu.be/zA55uA1Xlyg)
 
 ## What it demonstrates
 
